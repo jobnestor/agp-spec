@@ -1,21 +1,21 @@
-# AGP — Agent Gateway Protocol
+# AGP: Agent Gateway Protocol
 
 **Version:** 0.1 (draft)
 **Status:** Open spec, reference implementation: [aigcp](https://github.com/jobnestor/aigcp)
 
 AGP is the wire protocol between an AI agent and its policy-enforcing gateway.
-It complements A2A (agent↔agent), MCP (agent↔tools), ANP (P2P identity), and
-AG-UI (agent↔user): those define *what* agents can do and talk about — AGP
-defines *whether a given request is allowed to leave, and who approved it*.
+It complements A2A (agent-to-agent), MCP (agent-to-tools), ANP (P2P identity),
+and AG-UI (agent-to-user). Those define what agents can do and talk about.
+AGP defines whether a given request is allowed to leave, and who approved it.
 
 ## Design principles
 
-1. **HTTP/JSON + SSE.** No custom framing; works through any proxy.
-2. **Bearer agent keys** (`Authorization: Bearer aigcp_<hex>`).
-3. **Every request is traced** — responses carry `X-Aigcp-Trace`.
-4. **Decisions are explicit** — `X-Aigcp-Decision` header on every response.
-5. **Pre-flight is free** — `POST /v1/check` evaluates policy without forwarding.
-6. **Errors are structured JSON** with `error`, `trace`, and `rules`.
+1. HTTP/JSON + SSE. No custom framing; works through any proxy.
+2. Bearer agent keys (`Authorization: Bearer aigcp_<hex>`).
+3. Every request is traced. Responses carry `X-Aigcp-Trace`.
+4. Decisions are explicit. `X-Aigcp-Decision` header on every response.
+5. Pre-flight is free. `POST /v1/check` evaluates policy without forwarding.
+6. Errors are structured JSON with `error`, `trace`, and `rules`.
 
 ## Documents
 
@@ -40,7 +40,7 @@ defines *whether a given request is allowed to leave, and who approved it*.
 
 ## Decisions
 
-`allow` · `deny` · `redact` · `require_approval`
+`allow` / `deny` / `redact` / `require_approval`
 
 ## License
 
