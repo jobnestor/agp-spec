@@ -4,4 +4,4 @@
 
 - Initial draft: discovery, authentication, `/v1/check`, proxy endpoint,
   approval polling, headers, error format, streaming, security considerations.
-- Reference implementation: aigcp (github.com/yourorg/aigcp).
+- Reference implementation: aigcp (github.com/jobnestor/aigcp).

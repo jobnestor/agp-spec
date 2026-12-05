@@ -1,7 +1,7 @@
 # AGP — Agent Gateway Protocol
 
 **Version:** 0.1 (draft)
-**Status:** Open spec, reference implementation: [aigcp](https://github.com/yourorg/aigcp)
+**Status:** Open spec, reference implementation: [aigcp](https://github.com/jobnestor/aigcp)
 
 AGP is the wire protocol between an AI agent and its policy-enforcing gateway.
 It complements A2A (agent↔agent), MCP (agent↔tools), ANP (P2P identity), and
