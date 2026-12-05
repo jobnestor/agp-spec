@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agp.dev/schemas/check-response.json",
+  "title": "AGP /v1/check Response",
+  "type": "object",
+  "required": ["decision", "trace"],
+  "properties": {
+    "decision": { "enum": ["allow", "deny", "redact", "require_approval"] },
+    "trace": { "type": "string", "format": "uuid" },
+    "detections": { "type": "string" },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "policy_id", "decision"],
+        "properties": {
+          "rule_id": { "type": "string" },
+          "policy_id": { "type": "string" },
+          "decision": { "enum": ["allow", "deny", "redact", "require_approval"] }
+        }
+      }
+    }
+  }
+}

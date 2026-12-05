@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agp.dev/schemas/discovery.json",
+  "title": "AGP Discovery Document",
+  "type": "object",
+  "required": ["protocol", "version", "endpoints", "decisions"],
+  "properties": {
+    "protocol": { "const": "agp" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+    "endpoints": {
+      "type": "object",
+      "required": ["proxy", "check", "approvals", "health", "metrics"],
+      "properties": {
+        "proxy": { "type": "string" },
+        "check": { "type": "string" },
+        "approvals": { "type": "string" },
+        "health": { "type": "string" },
+        "metrics": { "type": "string" }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": { "enum": ["allow", "deny", "redact", "require_approval"] }
+    }
+  }
+}

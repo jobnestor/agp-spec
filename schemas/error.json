@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agp.dev/schemas/error.json",
+  "title": "AGP Error Response",
+  "type": "object",
+  "required": ["error"],
+  "properties": {
+    "error": { "type": "string" },
+    "trace": { "type": "string", "format": "uuid" },
+    "approval_id": { "type": "string", "format": "uuid" },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "policy_id", "decision"],
+        "properties": {
+          "rule_id": { "type": "string" },
+          "policy_id": { "type": "string" },
+          "decision": { "enum": ["allow", "deny", "redact", "require_approval"] },
+          "reasons": { "type": "array", "items": { "type": "string" } },
+          "matched_conditions": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}
