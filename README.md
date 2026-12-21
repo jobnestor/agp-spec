@@ -8,6 +8,17 @@ It complements A2A (agent-to-agent), MCP (agent-to-tools), ANP (P2P identity),
 and AG-UI (agent-to-user). Those define what agents can do and talk about.
 AGP defines whether a given request is allowed to leave, and who approved it.
 
+## Follow a draft report through review
+
+An agent asks to share a draft report. The gateway responds with
+`require_approval`. The client can poll `GET /v1/approvals/{id}` for the
+decision. While the request is pending, the interface should say
+“Waiting for review.” Only report approval after the reviewer has acted.
+
+This document describes the draft exchange. Use the
+[aigcp implementation](https://github.com/jobnestor/aigcp) to run it and
+inspect the audit trail.
+
 ## Design principles
 
 1. HTTP/JSON + SSE. No custom framing; works through any proxy.
